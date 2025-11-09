@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLA 8th Edition Citation Generator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7fa;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin:  30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .output {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 18px;
+            white-space: pre-line;
+        }
+        .clear-btn {
+            background-color: #e74c3c;
+            margin-left: 10px;
+        }
+        .clear-btn:hover {
+            background-color: #c0392b;
+        }
+        .note {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-top: 20px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>MLA 8th Edition Citation Generator</h1>
+        <p style="text-align:center;color:#7f8c8d;">Enter details for <strong>Website</strong>, <strong>Book</strong>, or <strong>Newspaper Article</strong></p>
+
+        <div class="form-group">
+            <label for="type">Citation Type:</label>
+            <select id="type" onchange="toggleFields()">
+                <option value="website">Website</option>
+                <option value="book">Book</option>
+                <option value="newspaper">Newspaper Article</option>
+            </select>
+        </div>
+
+        <!-- Website Fields -->
+        <div id="website-fields">
+            <div class="form-group">
+                <label for="web-author">Author (Last, First) <small>(e.g., Smith, John)</small>:</label>
+                <input type="text" id="web-author" placeholder="Smith, John">
+            </div>
+            <div class="form-group">
+                <label for="web-title">"Title of Web Page":</label>
+                <input type="text" id="web-title" placeholder="The Impact of Climate Change">
+            </div>
+            <div class="form-group">
+                <label for="web-site">Website Name:</label>
+                <input type="text" id="web-site" placeholder="National Geographic">
+            </div>
+            <div class="form-group">
+                <label for="web-publisher">Publisher <small>(if different from site name)</small>:</label>
+                <input type="text" id="web-publisher" placeholder="National Geographic Society">
+            </div>
+            <div class="form-group">
+                <label for="web-date">Publication Date <small>(Day Month Year)</small>:</label>
+                <input type="text" id="web-date" placeholder="15 Oct. 2023">
+            </div>
+            <div class="form-group">
+                <label for="web-url">URL <small>(include https://)</small>:</label>
+                <input type="text" id="web-url" placeholder="https://www.example.com/page">
+            </div>
+            <div class="form-group">
+                <label for="web-access">Access Date <small>(Day Month Year)</small>:</label>
+                <input type="text" id="web-access" placeholder="8 Nov. 2025">
+            </div>
+        </div>
+
+        <!-- Book Fields -->
+        <div id="book-fields" style="display:none;">
+            <div class="form-group">
+                <label for="book-author">Author (Last, First):</label>
+                <input type="text" id="book-author" placeholder="Doe, Jane">
+            </div>
+            <div class="form-group">
+                <label for="book-title">Book Title:</label>
+                <input type="text" id="book-title" placeholder="The Great Novel">
+            </div>
+            <div class="form-group">
+                <label for="book-edition">Edition <small>(if not first)</small>:</label>
+                <input type="text" id="book-edition" placeholder="2nd ed.">
+            </div>
+            <div class="form-group">
+                <label for="book-publisher">Publisher:</label>
+                <input type="text" id="book-publisher" placeholder="Penguin Books">
+            </div>
+            <div class="form-group">
+                <label for="book-year">Year of Publication:</label>
+                <input type="text" id="book-year" placeholder="2020">
+            </div>
+            <div class="form-group">
+                <label for="book-medium">Medium <small>(Print, Web, etc.)</small>:</label>
+                <input type="text" id="book-medium" value="Print">
+            </div>
+        </div>
+
+        <!-- Newspaper Article Fields -->
+        <div id="newspaper-fields" style="display:none;">
+            <div class="form-group">
+                <label for="news-author">Author (Last, First):</label>
+                <input type="text" id="news-author" placeholder="Johnson, Alex">
+            </div>
+            <div class="form-group">
+                <label for="news-title">"Title of Article":</label>
+                <input type="text" id="news-title" placeholder="City Faces New Challenges">
+            </div>
+            <div class="form-group">
+                <label for="news-paper">Newspaper Name:</label>
+                <input type="text" id="news-paper" placeholder="The New York Times">
+            </div>
+            <div class="form-group">
+                <label for="news-date">Publication Date <small>(Day Month Year)</small>:</label>
+                <input type="text" id="news-date" placeholder="7 Nov. 2025">
+            </div>
+            <div class="form-group">
+                <label for="news-edition">Edition <small>(if applicable)</small>:</label>
+                <input type="text" id="news-edition" placeholder="late ed.">
+            </div>
+            <div class="form-group">
+                <label for="news-pages">Page Numbers <small>(e.g., A1-A3)</small>:</label>
+                <input type="text" id="news-pages" placeholder="A1">
+            </div>
+            <div class="form-group">
+                <label for="news-url">URL <small>(for online version)</small>:</label>
+                <input type="text" id="news-url" placeholder="https://www.nytimes.com/...">
+            </div>
+            <div class="form-group">
+                <label for="news-access">Access Date <small>(for online)</small>:</label>
+                <input type="text" id="news-access" placeholder="8 Nov. 2025">
+            </div>
+        </div>
+
+        <button onclick="generateCitation()">Generate MLA Citation</button>
+        <button class="clear-btn" onclick="clearForm()">Clear Form</button>
+
+        <div class="output" id="citation-output">
+            Your MLA citation will appear here...
+        </div>
+
+        <p class="note">
+            <strong>Note:</strong> This tool follows MLA 8th Edition guidelines. Always double-check with the official <a href="https://style.mla.org/" target="_blank">MLA Handbook</a>.
+        </p>
+    </div>
+
+    <script>
+        function toggleFields() {
+            const type = document.getElementById('type').value;
+            document.getElementById('website-fields').style.display = type === 'website' ? 'block' : 'none';
+            document.getElementById('book-fields').style.display = type === 'book' ? 'block' : 'none';
+            document.getElementById('newspaper-fields').style.display = type === 'newspaper' ? 'block' : 'none';
+            document.getElementById('citation-output').innerText = 'Your MLA citation will appear here...';
+        }
+
+        function generateCitation() {
+            const type = document.getElementById('type').value;
+            let citation = '';
+
+            if (type === 'website') {
+                citation = generateWebsiteCitation();
+            } else if (type === 'book') {
+                citation = generateBookCitation();
+            } else if (type === 'newspaper') {
+                citation = generateNewspaperCitation();
+            }
+
+            document.getElementById('citation-output').innerText = citation.trim() || 'Please fill in the required fields.';
+        }
+
+        function generateWebsiteCitation() {
+            const author = document.getElementById('web-author').value.trim();
+            const title = document.getElementById('web-title').value.trim();
+            const site = document.getElementById('web-site').value.trim();
+            const publisher = document.getElementById('web-publisher').value.trim();
+            const date = document.getElementById('web-date').value.trim();
+            const url = document.getElementById('web-url').value.trim();
+            const access = document.getElementById('web-access').value.trim();
+
+            let parts = [];
+
+            if (author) parts.push(author + '.');
+            if (title) parts.push('"' + title + '."');
+            if (site) parts.push('<em>' + site + '</em>,');
+            if (publisher && publisher !== site) parts.push(publisher + ',');
+            if (date) parts.push(date + ',');
+            if (url) parts.push('www.' + url.replace(/^https?:\/\//, '').split('/')[0] + url.replace(/^https?:\/\//, '').substring(url.replace(/^https?:\/\//, '').indexOf('/')) + '.');
+            if (access) parts.push('Accessed ' + access + '.');
+
+            return parts.join(' ').replace(/\s+/g, ' ').trim();
+        }
+
+        function generateBookCitation() {
+            const author = document.getElementById('book-author').value.trim();
+            const title = document.getElementById('book-title').value.trim();
+            const edition = document.getElementById('book-edition').value.trim();
+            const publisher = document.getElementById('book-publisher').value.trim();
+            const year = document.getElementById('book-year').value.trim();
+            const medium = document.getElementById('book-medium').value.trim();
+
+            let parts = [];
+
+            if (author) parts.push(author + '.');
+            if (title) parts.push('<em>' + title + '</em>');
+            if (edition) parts.push(edition);
+            if (publisher) parts.push(publisher + ',');
+            if (year) parts.push(year + '.');
+            if (medium && medium !== 'Print') parts.push(medium + '.');
+
+            return parts.join(' ').trim();
+        }
+
+        function generateNewspaperCitation() {
+            const author = document.getElementById('news-author').value.trim();
+            const title = document.getElementById('news-title').value.trim();
+            const paper = document.getElementById('news-paper').value.trim();
+            const date = document.getElementById('news-date').value.trim();
+            const edition = document.getElementById('news-edition').value.trim();
+            const pages = document.getElementById('news-pages').value.trim();
+            const url = document.getElementById('news-url').value.trim();
+            const access = document.getElementById('news-access').value.trim();
+
+            let parts = [];
+
+            if (author) parts.push(author + '.');
+            if (title) parts.push('"' + title + '."');
+            if (paper) parts.push('<em>' + paper + '</em>,');
+            if (date) parts.push(date + ',');
+            if (edition) parts.push(edition + ',');
+            if (pages) parts.push('pp. ' + pages + ',');
+            if (url) {
+                parts.push(url + '.');
+                if (access) parts.push('Accessed ' + access + '.');
+            }
+
+            return parts.join(' ').replace(/,\s*$/, '').trim();
+        }
+
+        function clearForm() {
+            document.querySelectorAll('input, textarea').forEach(el => el.value = '');
+            document.getElementById('type').value = 'website';
+            toggleFields();
+        }
+
+        // Initialize
+        toggleFields();
+    </script>
+</body>
+</html>
+
+<p><em><strong><h2> FEEDBACK,I AM ALWAYS OPEN!!
+<div class="feedback-column">
+  <h4>Share Your Feedback</h2>
+  <form action="/submit-feedback" method="post">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="user_name" required></textarea>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="user_email" required></textarea>
+
+    <label for="feedback">Your Feedback:</label>
+    <textarea id="feedback" name="user_feedback" rows="5" required></textarea>
+
+    <button type="submit">Submit Feedback</button>
+  </form>
+</div>
+
+
+ <div id="thank-you-message" style="display: none;">
+        <h2>Thank You for Your Feedback!</h2>
+        <p>I appreciate your input and will use it to improve my services.</p>
+    </div>
+
+
+<h1>Thank you!</h1>
+
+  <!-- SIGNATURE -->
+  <div id="vr-signature" class="vr-signature">
+    Signed: Vikyath Reddy Lingampally -OWNER/AUTHOR
+  </div>
